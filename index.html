@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Structural Assessment</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Virtual Assessment Report Generator</h1>
+      <p>Fill the form and download a PDF report in rapid visual inspection format.</p>
+    </header>
+
+    <form id="assessment-form">
+      <section>
+        <h2>1) General Information of the Building</h2>
+        <div class="grid two">
+          <label>Name and address of the building<input name="buildingNameAddress" required /></label>
+          <label>Year of construction<input name="yearOfConstruction" /></label>
+          <label>Type of structure<input name="typeOfStructure" placeholder="RCC framed / Load-bearing" /></label>
+          <label>Number of storeys<input name="numberOfStoreys" /></label>
+          <label>Occupancy type<input name="occupancyType" /></label>
+          <label>Present usage<input name="presentUsage" /></label>
+        </div>
+      </section>
+
+      <section>
+        <h2>2) Structural System of the Building</h2>
+        <div class="grid two">
+          <label>Description of structural system<input name="structuralSystemDescription" /></label>
+          <label>RCC framed / Load bearing<input name="framingType" /></label>
+          <label>Type of foundation<input name="foundationType" /></label>
+          <label>Type of roof<input name="roofType" /></label>
+          <label>Type of flooring<input name="flooringType" /></label>
+          <label>Any visible alterations<input name="visibleAlterations" /></label>
+        </div>
+      </section>
+
+      <section>
+        <h2>3) Survey of Signs of Distress / Deterioration</h2>
+        <table>
+          <thead>
+            <tr><th>Distress Type</th><th>Minor</th><th>Moderate</th><th>Severe</th></tr>
+          </thead>
+          <tbody id="distress-table"></tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>4) Component Assessment (Element-wise)</h2>
+        <table>
+          <thead><tr><th>Structural Component</th><th>Observation</th><th>Severity</th></tr></thead>
+          <tbody id="component-table"></tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>5) Overall Structural Condition Assessment</h2>
+        <div class="chip-row" id="overall-condition"></div>
+      </section>
+
+      <section>
+        <h2>6) Damage Classification &amp; Repair Action</h2>
+        <div class="grid two">
+          <label>Damage level
+            <select name="damageLevel" required>
+              <option value="">Select</option>
+              <option value="Level 1">Level 1</option>
+              <option value="Level 2">Level 2</option>
+              <option value="Level 3">Level 3</option>
+              <option value="Level 4">Level 4</option>
+              <option value="Level 5">Level 5</option>
+            </select>
+          </label>
+          <label>Recommended action
+            <select name="damageAction" required>
+              <option value="">Select</option>
+              <option>No repair</option>
+              <option>Cosmetic repair</option>
+              <option>Structural repair</option>
+              <option>Replacement / strengthening</option>
+              <option>Demolition</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section>
+        <h2>7) Final Recommendations</h2>
+        <div class="grid one">
+          <label><input type="checkbox" name="recommendation" value="No repair required" /> No repair required</label>
+          <label><input type="checkbox" name="recommendation" value="Cosmetic repair" /> Cosmetic repair</label>
+          <label><input type="checkbox" name="recommendation" value="Structural strengthening" /> Structural strengthening</label>
+          <label><input type="checkbox" name="recommendation" value="Reconstruction" /> Reconstruction</label>
+          <label><input type="checkbox" name="recommendation" value="Any other suggestion" /> Any other suggestion</label>
+          <label>Additional notes<textarea name="otherSuggestion" rows="3"></textarea></label>
+        </div>
+      </section>
+
+      <button type="submit">Generate &amp; Download PDF</button>
+    </form>
+  </main>
+</body>
+</html>
